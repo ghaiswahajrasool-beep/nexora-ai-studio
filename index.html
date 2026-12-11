@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090a0f"><title>Nexora AI Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar glass">
+    <a class="brand" href="#"><span class="brand-mark">N</span><span><b>NEXORA</b><small>AI STUDIO</small></span></a>
+    <button class="new-chat" id="newChat"><span>＋</span> New workspace</button>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav-item active" data-tab="chat">◈ <span>AI Playground</span></button>
+    <button class="nav-item" data-tab="history">◷ <span>Project history</span></button>
+    <button class="nav-item" data-tab="prompts">✧ <span>Saved prompts</span></button>
+    <button class="nav-item" data-tab="templates">▦ <span>Templates gallery</span></button>
+    <div class="side-label">RECENT SESSIONS</div>
+    <div id="historyList" class="history-list"><p class="muted tiny">Your conversations will appear here.</p></div>
+    <div class="wallet-card">
+      <div class="wallet-top"><span>✦ CREDIT WALLET</span><span class="live-dot"></span></div>
+      <div class="wallet-number"><strong id="creditBalance">50</strong><small>credits</small></div>
+      <div class="credit-track"><i id="creditTrack"></i></div>
+      <button class="buy-btn" id="buyCredits">＋ Buy credits</button>
+      <p class="tiny muted">Demo wallet · stored on this device</p>
+    </div>
+    <div class="profile"><div class="avatar">N</div><div><b>Studio user</b><small>Personal workspace</small></div><span class="profile-dot"></span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><span class="eyebrow">CREATIVE INTELLIGENCE / <span id="topSection">PLAYGROUND</span></span><h1 id="pageTitle">AI Playground <span class="spark">✦</span></h1></div>
+      <div class="top-actions"><span class="model-pill"><i></i><span id="topModel">Gemini 2.5 Flash</span></span><button class="credit-pill" id="topBuy">✦ <b id="topCredits">50</b> credits</button><button class="icon-btn" id="settingsToggle" title="Toggle inspector">☷</button></div>
+    </header>
+
+    <section class="workspace" id="chatView">
+      <div class="conversation" id="conversation">
+        <div class="welcome" id="welcome">
+          <div class="orb"><span>✧</span></div><div class="eyebrow">YOUR CREATIVE COMMAND CENTER</div>
+          <h2>Imagine it.<br><em>Make it real.</em></h2>
+          <p>Think, build, code, and create with your AI-powered studio.</p>
+          <div class="starter-grid">
+            <button class="starter" data-prompt="Create a polished landing page for a futuristic productivity app. Include responsive HTML, CSS and JavaScript."><span>⌘</span><b>Build an app</b><small>Generate a responsive web experience</small></button>
+            <button class="starter" data-prompt="Act as a senior creative strategist. Develop a compelling brand concept with name, positioning, audience, and visual direction."><span>✧</span><b>Explore an idea</b><small>Turn a rough thought into a concept</small></button>
+            <button class="starter" data-prompt="Explain this topic clearly with examples, then give me a practical step-by-step plan: "><span>◉</span><b>Learn something</b><small>Understand complex topics faster</small></button>
+            <button class="starter" data-prompt="Write clean, maintainable JavaScript code for: "><span>{ }</span><b>Write code</b><small>Prototype and solve technical problems</small></button>
+          </div>
+        </div>
+        <div id="messages" class="messages"></div>
+        <div id="typing" class="typing hidden"><i></i><i></i><i></i><span>Thinking...</span></div>
+      </div>
+      <div class="composer-wrap">
+        <div class="attachment-preview hidden" id="attachmentPreview"></div>
+        <div class="composer glass">
+          <textarea id="promptInput" rows="1" placeholder="Ask Nexora anything... use / for commands"></textarea>
+          <div class="composer-bottom"><div class="composer-tools"><label class="tool-btn" for="imageInput">＋ <span>Attach image</span></label><input id="imageInput" type="file" accept="image/*" hidden><button class="tool-btn" id="enhanceBtn">✧ <span>Magic Enhance</span></button><span class="tiny muted">AI can make mistakes. Verify important results.</span></div><button class="send-btn" id="sendBtn">Generate <span>↗</span></button></div>
+        </div>
+        <div class="composer-foot">Nexora AI Studio <span>·</span> Powered by Gemini API</div>
+      </div>
+    </section>
+
+    <section id="historyView" class="simple-view hidden"><div class="section-head"><div><div class="eyebrow">YOUR WORK</div><h2>Project history</h2></div><button class="subtle-btn" id="clearHistory">Clear local history</button></div><div id="historyCards" class="tile-grid"></div></section>
+    <section id="promptsView" class="simple-view hidden"><div class="section-head"><div><div class="eyebrow">PROMPT LIBRARY</div><h2>Saved prompts</h2></div><button class="subtle-btn" id="saveCurrentPrompt">＋ Save current prompt</button></div><div id="promptCards" class="tile-grid"></div></section>
+    <section id="templatesView" class="simple-view hidden"><div class="section-head"><div><div class="eyebrow">START FASTER</div><h2>Templates gallery</h2></div></div><div class="tile-grid" id="templateCards"></div></section>
+
+    <section id="previewPanel" class="preview-panel hidden">
+      <div class="preview-head"><div><span class="eyebrow">SANDBOX / LIVE RENDER</span><b>Application preview</b></div><div><button class="subtle-btn" id="refreshPreview">↻ Refresh</button><button class="subtle-btn" id="closePreview">✕ Close</button></div></div>
+      <iframe id="previewFrame" sandbox="allow-scripts allow-forms" title="Generated app preview"></iframe>
+    </section>
+  </main>
+
+  <aside class="inspector glass" id="inspector">
+    <div class="inspector-head"><div><div class="eyebrow">CONFIGURATION</div><h3>Model settings</h3></div><span class="tune-icon">⌘</span></div>
+    <label class="field-label">AI MODEL</label><select id="modelSelect" class="select"><option value="gemini-2.5-flash">Gemini 2.5 Flash · Fast</option><option value="gemini-2.5-pro">Gemini 2.5 Pro · Advanced</option></select>
+    <div class="mode-note" id="modeNote">Fast generation · 2 credits per request</div>
+    <div class="field-row"><label class="field-label">TEMPERATURE <b id="tempValue">0.7</b></label></div><input type="range" id="temperature" min="0" max="2" step=".1" value=".7">
+    <div class="range-ends"><span>Precise</span><span>Creative</span></div>
+    <label class="field-label">MAX OUTPUT TOKENS</label><select id="maxTokens" class="select"><option>1024</option><option selected>4096</option><option>8192</option></select>
+    <label class="field-label">CREATIVITY PRESET</label><div class="preset-row"><button class="preset active" data-temp=".3">Focused</button><button class="preset" data-temp=".7">Balanced</button><button class="preset" data-temp="1.3">Creative</button></div>
+    <label class="field-label">SYSTEM INSTRUCTIONS</label><textarea id="systemInstruction" class="system-box" placeholder="Define how Nexora should behave..."></textarea>
+    <label class="field-label">RESPONSE FORMAT</label><div class="format-row"><button class="format active" data-format="text">Text</button><button class="format" data-format="json">JSON</button><button class="format" data-format="code">Code</button></div>
+    <div class="inspector-bottom"><div class="secure-line"><span>◆</span> API key stays server-side</div><div class="tiny muted">Settings apply to your next generation.</div></div>
+  </aside>
+</div>
+
+<div class="modal-backdrop hidden" id="buyModal"><div class="modal glass"><button class="modal-close" data-close="buyModal">×</button><div class="eyebrow">POWER YOUR NEXT IDEA</div><h2>Get more <em>credits.</em></h2><p class="muted">Choose a pack to continue creating.</p><div class="pack-list">
+  <button class="pack" data-pack="starter"><span><b>Starter Pack</b><small>500 credits</small></span><strong>Rs. 499</strong></button>
+  <button class="pack popular" data-pack="creator"><span><b>Pro Creator Pack <i>MOST POPULAR</i></b><small>1,500 credits</small></span><strong>Rs. 1,199</strong></button>
+  <button class="pack" data-pack="unlimited"><span><b>Unlimited Studio Pack</b><small>5,000 credits</small></span><strong>Rs. 2,999</strong></button>
+</div><p class="tiny muted">Payments are not activated until an official merchant verification integration is configured.</p></div></div>
+
+<div class="modal-backdrop hidden" id="checkoutModal"><div class="modal glass checkout-modal"><button class="modal-close" data-close="checkoutModal">×</button><div class="eyebrow">SECURE CHECKOUT</div><h2>Complete your <em>purchase.</em></h2><div id="selectedPack" class="selected-pack"></div>
+<label class="field-label">PAYMENT METHOD</label><select id="paymentMethod" class="select"><option value="easypaisa">EasyPaisa</option><option value="jazzcash">JazzCash</option></select>
+<div class="payment-detail"><div><small>ACCOUNT TITLE</small><b id="accountTitle">Shahid Rasool</b></div><div><small>ACCOUNT NUMBER</small><b id="accountNumber">03043858894</b></div><button id="copyAccount" class="subtle-btn">Copy number</button></div>
+<label class="field-label">TRANSACTION ID (10–12 DIGITS)</label><input id="tidInput" class="text-input" inputmode="numeric" maxlength="12" placeholder="Enter transaction ID">
+<label class="field-label">SENDER MOBILE / ACCOUNT NAME</label><input id="senderInput" class="text-input" placeholder="Sender details">
+<label class="field-label">PAYMENT SCREENSHOT</label><input id="receiptInput" class="text-input" type="file" accept="image/*">
+<p id="paymentError" class="error-text"></p><button class="primary-btn full" id="verifyPayment">Submit for secure verification ↗</button><p class="tiny muted">This demo cannot verify transfers or add paid credits. Never share your wallet PIN or OTP. Credits are granted only after provider-side settlement confirmation.</p></div></div>
+<div class="toast hidden" id="toast"></div>
+<script src="/app.js"></script>
+</body></html>
